@@ -1,0 +1,30 @@
+{
+  "name": "admin_webhook",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "install:all": "npm --prefix admin install && npm --prefix frontend install && npm --prefix webhook install && npm --prefix backend install && npm --prefix db install",
+    "dev:db": "npm --prefix db run start:json-server",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:webhook": "npm --prefix webhook run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:admin": "npm --prefix admin run dev",
+    "dev": "concurrently -k -n db,backend,webhook,frontend,admin -c yellow,cyan,magenta,green,blue \"npm --prefix db run start:json-server\" \"npm --prefix backend run dev\" \"npm --prefix webhook run dev\" \"npm --prefix frontend run dev\" \"npm --prefix admin run dev\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShivamIT23/admin_webhook.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ShivamIT23/admin_webhook/issues"
+  },
+  "homepage": "https://github.com/ShivamIT23/admin_webhook#readme",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
